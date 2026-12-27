@@ -1,0 +1,15 @@
+# Programas do ricing (sway/waybar/swaylock), em Rust.
+#   waybar-popup    popups da barra (Wi-Fi, Bluetooth, som, bateria, calendário)
+#   waybar-icons    ícones de bateria e Wi-Fi da barra (SVG)
+#   blur-wallpaper  cópia desfocada do wallpaper para o swaylock
+#
+# Compilar e instalar em ~/.local/bin (depois de mudar o código):
+#   cd ~/.local/src/rice && cargo build --release &&
+#   install -m755 ~/.cache/rice-target/release/{waybar-popup,waybar-icons,blur-wallpaper} ~/.local/bin/
+[workspace]
+resolver = "2"
+members = ["waybar-popup", "waybar-icons", "blur-wallpaper"]
+
+[profile.release]
+lto = true
+strip = true

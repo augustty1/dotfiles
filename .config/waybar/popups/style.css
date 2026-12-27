@@ -1,0 +1,279 @@
+/* Popups da barra — Everforest claro (mesmas cores do ~/.config/sway/config)
+   bg0 #FFFBEF  bg1 #F8F5E4  bg2 #F2EFDF  bg4 #E8E5D5  bg5 #BEC5B2
+   fg  #5C6A72  gray1 #939F91  gray2 #829181  verde #93B259  vermelho #F85552 */
+
+* {
+    all: unset;
+    font-family: "SF Pro Text", "Symbols Nerd Font", sans-serif;
+    font-size: 13px;
+    color: #5C6A72;
+}
+
+window.catcher,
+window.popup-window {
+    background: transparent;
+}
+
+/* o cartão (espaço em volta = sombra) */
+.card {
+    background: #FFFBEF;
+    border: 1px solid rgba(92, 106, 114, 0.14);
+    border-radius: 14px;
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.20), 0 1px 3px rgba(0, 0, 0, 0.10);
+    margin: 6px 8px 30px 30px;
+    padding: 10px 8px;
+}
+
+/* textos */
+.title {
+    font-size: 14px;
+    font-weight: 700;
+    padding: 2px 8px 6px 8px;
+}
+.title-right {
+    font-size: 14px;
+    font-weight: 600;
+    color: #829181;
+    padding: 2px 8px 6px 8px;
+}
+.header {
+    padding-right: 6px;
+}
+.section {
+    font-size: 11.5px;
+    font-weight: 600;
+    color: #939F91;
+    padding: 8px 8px 3px 8px;
+}
+.hint {
+    color: #939F91;
+    padding: 4px 8px;
+}
+.error {
+    color: #F85552;
+    font-size: 12px;
+    padding: 0 2px;
+}
+.bold {
+    font-weight: 700;
+}
+
+/* ícones */
+.glyph {
+    font-family: "Symbols Nerd Font", "SF Pro Text";
+    font-size: 15px;
+}
+.circle {
+    background: #EDEADA;
+    border-radius: 999px;
+    min-width: 28px;
+    min-height: 28px;
+    font-size: 14px;
+    color: #5C6A72;
+}
+.circle.active {
+    background: #93B259;
+    color: #FFFBEF;
+}
+
+/* linhas clicáveis */
+.row {
+    padding: 5px 8px;
+    border-radius: 8px;
+}
+.row:hover {
+    background: #F2EFDF;
+}
+.row:active {
+    background: #EDEADA;
+}
+.row.static:hover,
+.row.static:active {
+    background: transparent;
+}
+.row-title {
+    font-size: 13px;
+}
+.row-right {
+    font-family: "SF Pro Text", "Symbols Nerd Font";
+    color: #939F91;
+    font-size: 12px;
+}
+.footer .row-title {
+    color: #5C6A72;
+}
+
+separator.sep {
+    background: #E8E5D5;
+    min-height: 1px;
+    margin: 6px 8px;
+}
+
+/* interruptor */
+switch {
+    background: #E8E5D5;
+    border-radius: 999px;
+    min-width: 40px;
+    min-height: 22px;
+    padding: 2px;
+    transition: background 150ms ease;
+}
+switch:checked {
+    background: #93B259;
+}
+switch slider {
+    background: #FFFBEF;
+    border-radius: 999px;
+    min-width: 20px;
+    min-height: 20px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+}
+switch image {
+    color: transparent;
+    -gtk-icon-transform: scale(0);
+}
+
+/* controle de volume */
+.slider-row {
+    padding: 2px 8px 4px 4px;
+}
+.glyph-btn {
+    border-radius: 999px;
+    min-width: 30px;
+    min-height: 30px;
+}
+.glyph-btn:hover {
+    background: #F2EFDF;
+}
+.glyph-btn.small {
+    min-width: 26px;
+    min-height: 26px;
+}
+scale {
+    min-height: 22px;
+}
+scale trough {
+    background: #E8E5D5;
+    border-radius: 999px;
+    min-height: 6px;
+}
+scale highlight {
+    background: #93B259;
+    border-radius: 999px;
+}
+scale slider {
+    background: #FFFBEF;
+    border: 1px solid #BEC5B2;
+    border-radius: 999px;
+    min-width: 18px;
+    min-height: 18px;
+    margin: -7px 0;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.20);
+}
+scale slider:hover {
+    background: #ffffff;
+}
+
+/* senha do Wi-Fi */
+.password-box {
+    padding: 4px 8px 8px 46px;
+}
+entry {
+    background: #F8F5E4;
+    border: 1px solid #E8E5D5;
+    border-radius: 7px;
+    padding: 6px 10px;
+    caret-color: #5C6A72;
+}
+entry:focus {
+    border-color: #93B259;
+}
+entry selection {
+    background: #93B259;
+    color: #FFFBEF;
+}
+.btn {
+    padding: 5px 12px;
+    border-radius: 7px;
+    background: #EDEADA;
+    font-weight: 500;
+}
+.btn:hover {
+    background: #E8E5D5;
+}
+.btn.accent {
+    background: #93B259;
+    color: #FFFBEF;
+}
+.btn.accent label {
+    color: #FFFBEF;
+}
+.btn.accent:hover {
+    background: #8DA101;
+}
+
+/* bateria */
+progressbar.battery-bar {
+    margin: 2px 8px 8px 8px;
+}
+progressbar.battery-bar trough {
+    background: #E8E5D5;
+    border-radius: 999px;
+    min-height: 8px;
+}
+progressbar.battery-bar progress {
+    background: #93B259;
+    border-radius: 999px;
+    min-height: 8px;
+}
+progressbar.battery-bar.low progress {
+    background: #F85552;
+}
+.info {
+    padding: 3px 8px;
+}
+.info-key {
+    color: #829181;
+}
+.info-value {
+    font-weight: 500;
+}
+
+/* calendário */
+.month {
+    font-weight: 600;
+    padding: 4px 8px;
+}
+.calendar {
+    padding: 4px 4px 2px 4px;
+}
+.weekday {
+    color: #939F91;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 4px 0;
+}
+.day {
+    min-width: 32px;
+    min-height: 30px;
+    border-radius: 999px;
+}
+.day.other {
+    color: #BEC5B2;
+}
+.day.today {
+    background: #93B259;
+    color: #FFFBEF;
+    font-weight: 700;
+}
+
+/* rolagem */
+scrollbar {
+    background: transparent;
+}
+scrollbar slider {
+    background: rgba(92, 106, 114, 0.30);
+    border-radius: 999px;
+    min-width: 4px;
+    min-height: 30px;
+}

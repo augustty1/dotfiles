@@ -1,0 +1,12 @@
+# wallpaper do sway desfocado, gerado com:
+#   blur-wallpaper ~/.local/share/backgrounds/sway/wallhaven-2k3mk9.jpg ~/.local/share/backgrounds/sway/wallhaven-2k3mk9-blur.jpg 25
+image=/home/augusto/.local/share/backgrounds/sway/wallhaven-2k3mk9-blur.jpg
+scaling=fill
+
+# indicador de senha menor (padrão: raio 50, espessura 10)
+indicator-radius=32
+indicator-thickness=8
+
+# fonte do texto dentro do indicador
+font=SF Pro Text
+font-size=11

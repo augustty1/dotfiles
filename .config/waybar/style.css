@@ -1,0 +1,117 @@
+/* Barra estilo macOS: fundo transparente, texto branco. */
+
+* {
+    font-family: "SF Pro Text", "Symbols Nerd Font", sans-serif;
+    font-size: 14px;
+    border: none;
+    border-radius: 0;
+    min-height: 0;
+    box-shadow: none;
+    text-shadow: none;
+}
+
+window#waybar {
+    background: transparent;
+    color: #ffffff;
+    font-weight: 500;
+}
+
+/* Workspaces: uma bolinha por workspace; o ativo vira uma pílula esticada.
+   O botão é maior que a bolinha para ser fácil de clicar; a bolinha é o label. */
+#workspaces {
+    margin-left: 10px;
+}
+
+#workspaces button {
+    padding: 0 3px;
+    margin: 0;
+    min-width: 0;
+    min-height: 0;
+    background: transparent;
+}
+
+#workspaces button label {
+    font-size: 1px;
+    min-width: 7px;
+    min-height: 7px;
+    margin: 10px 0;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.5);
+    transition: all 200ms ease;
+}
+
+#workspaces button:hover label {
+    background: rgba(255, 255, 255, 0.8);
+}
+
+#workspaces button.focused label {
+    min-width: 20px;
+    background: #ffffff;
+}
+
+#workspaces button.urgent label {
+    background: #ff453a;
+}
+
+/* Modo do sway (resize etc.): pílula Everforest ($statusline1 / $bg0) */
+#mode {
+    background: #93B259;
+    color: #FFFBEF;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 0 10px;
+    margin: 4px 0 4px 8px;
+    border-radius: 999px;
+}
+
+/* Itens da direita: bateria, Wi-Fi, Bluetooth, volume, data, hora */
+#battery,
+#image,
+#bluetooth,
+#wireplumber,
+#custom-date,
+#clock {
+    color: #ffffff;
+    padding: 0 9px;
+}
+
+/* "29%" fica colado no desenho da bateria, como no Mac */
+#battery {
+    padding-right: 5px;
+}
+#image.battery {
+    padding-left: 0;
+}
+
+#bluetooth {
+    font-size: 16px;
+}
+
+#wireplumber {
+    font-size: 19px;
+}
+
+/* Bluetooth desligado: ícone apagado */
+#bluetooth.off,
+#bluetooth.disabled {
+    color: rgba(255, 255, 255, 0.45);
+}
+
+#custom-date {
+    padding-right: 4px;
+}
+
+#clock {
+    padding-left: 4px;
+    margin-right: 8px;
+}
+
+tooltip {
+    background: #FFFBEF;
+    border: 1px solid rgba(92, 106, 114, 0.14);
+    border-radius: 8px;
+}
+
+tooltip label {
+    color: #5C6A72;
+}

@@ -1,0 +1,97 @@
+// Barra estilo macOS: transparente, itens brancos.
+// Clicar nos ícones abre os popups (~/.local/bin/waybar-popup, aparência em popups/style.css).
+// Código em Rust: ~/.local/src/rice
+{
+    "layer": "top",
+    "position": "top",
+    "height": 28,
+    "spacing": 0,
+
+    "modules-left": ["sway/workspaces", "sway/mode"],
+    "modules-center": [],
+    "modules-right": [
+        "battery",
+        "image#battery",
+        "image#wifi",
+        "bluetooth",
+        "wireplumber",
+        "custom/date",
+        "clock"
+    ],
+
+    "sway/workspaces": {
+        "disable-scroll": false,
+        "all-outputs": true,
+        "format": ""
+    },
+
+    // indicador do modo do sway (ex.: "resize" após Win+r); some no modo normal
+    "sway/mode": {
+        "format": "{}",
+        "tooltip": false
+    },
+
+    // porcentagem da bateria (o desenho fica no "image#battery")
+    "battery": {
+        "interval": 30,
+        "states": { "warning": 20, "critical": 10 },
+        "format": "{capacity}%",
+        "tooltip": false,
+        "on-click": "~/.local/bin/waybar-popup battery"
+    },
+
+    "image#battery": {
+        "exec": "~/.local/bin/waybar-icons battery",
+        "size": 27,
+        "interval": 10,
+        "signal": 9,
+        "tooltip": false,
+        "on-click": "~/.local/bin/waybar-popup battery"
+    },
+
+    "image#wifi": {
+        "exec": "~/.local/bin/waybar-icons wifi",
+        "size": 18,
+        "interval": 5,
+        "signal": 8,
+        "tooltip": false,
+        "on-click": "~/.local/bin/waybar-popup wifi"
+    },
+
+    "bluetooth": {
+        "format": "\uf294",
+        "format-off": "\uf294",
+        "format-disabled": "\uf294",
+        "format-connected": "\uf294",
+        "format-no-controller": "",
+        "tooltip-format": "Bluetooth",
+        "tooltip-format-connected": "{device_enumerate}",
+        "tooltip-format-enumerate-connected": "{device_alias}",
+        "on-click": "~/.local/bin/waybar-popup bluetooth"
+    },
+
+    "wireplumber": {
+        "format": "{icon}",
+        "format-muted": "󰖁",
+        "format-icons": ["󰕿", "󰖀", "󰕾"],
+        "tooltip-format": "Volume {volume}%",
+        "on-click": "~/.local/bin/waybar-popup sound",
+        "on-click-right": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
+        "scroll-step": 5
+    },
+
+    // dia da semana, mês e dia: "Fri Dec 11"
+    "custom/date": {
+        "exec": "date '+%a %b %-d'",
+        "interval": 30,
+        "tooltip": false,
+        "on-click": "~/.local/bin/waybar-popup calendar"
+    },
+
+    "clock": {
+        "interval": 1,
+        "format": "{:%H:%M}",
+        "tooltip": false,
+        "on-click": "~/.local/bin/waybar-popup calendar"
+    }
+}

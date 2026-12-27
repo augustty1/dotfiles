@@ -1,0 +1,7 @@
+[package]
+name = "waybar-icons"
+version = "0.1.0"
+edition = "2021"
+description = "Ícones de bateria e Wi-Fi da waybar no estilo macOS (SVG)"
+
+[dependencies]

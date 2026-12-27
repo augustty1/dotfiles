@@ -1,0 +1,11 @@
+[package]
+name = "waybar-popup"
+version = "0.1.0"
+edition = "2021"
+description = "Popups da waybar no estilo macOS (GTK 3 + gtk-layer-shell)"
+
+[dependencies]
+gtk = "0.18"
+gtk-layer-shell = { version = "0.8", features = ["v0_6"] } # set_keyboard_mode (sistema: 0.10)
+serde_json = "1"
+libc = "0.2"

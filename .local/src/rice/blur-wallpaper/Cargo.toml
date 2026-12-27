@@ -1,0 +1,8 @@
+[package]
+name = "blur-wallpaper"
+version = "0.1.0"
+edition = "2021"
+description = "Gera uma cópia desfocada de uma imagem (wallpaper do swaylock)"
+
+[dependencies]
+image = { version = "0.25", default-features = false, features = ["jpeg", "png"] }
